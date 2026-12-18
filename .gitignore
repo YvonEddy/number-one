@@ -1,0 +1,16 @@
+/outputs/
+/work/android-signing/
+/work/android-tools/
+/work/windows-tools/
+/work/ocr-tools/*
+!/work/ocr-tools/package.json
+!/work/ocr-tools/package-lock.json
+/number-one/build/
+node_modules/
+*.p12
+*.jks
+*.apk
+*.exe
+*.n1backup
+*.n1secure
+inventaire.json

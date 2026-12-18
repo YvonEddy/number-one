@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Number One</title>
+<link rel="stylesheet" href="/app.css">
+<script defer src="/logic.js"></script><script defer src="/ocr/tesseract.min.js"></script>
+<script defer src="/ocr.js"></script><script defer src="/app.js"></script>
+</head><body>
+<header class="top">
+  <div class="brand-mark" id="brand-mark" aria-hidden="true">1</div>
+  <div class="brand"><strong>Number One</strong><span>Inventaire et ventes</span></div>
+  <span class="offline">Hors ligne</span>
+</header>
+<div id="notice" class="notice" role="status" hidden></div>
+<main id="main"></main>
+<nav id="nav" class="nav" aria-label="Navigation">
+  <button data-go="home" aria-current="page"><span aria-hidden="true">▦</span>Accueil</button>
+  <button data-go="stock"><span aria-hidden="true">◇</span>Stock</button>
+  <button data-go="planning"><span aria-hidden="true">▤</span>Planning</button>
+  <button data-go="history"><span aria-hidden="true">≡</span>Registre</button>
+  <button data-go="team"><span aria-hidden="true">◎</span>Équipe</button>
+  <button data-go="inbox" data-PC hidden><span aria-hidden="true">▣</span>Fiches reçues</button>
+  <button data-go="workbook" data-PC hidden><span aria-hidden="true">▥</span>Classeur</button>
+  <button data-go="pcSetup" data-PC hidden><span aria-hidden="true">⇄</span>Liaison</button>
+  <button data-go="settings" data-PC hidden><span aria-hidden="true">⚙</span>Paramètres</button>
+</nav>
+</body></html>

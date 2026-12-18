@@ -1,0 +1,15 @@
+const assert=require("node:assert/strict");
+require("./assets/logic.js");
+const I=global.Inventory;
+const state=I.fresh();
+const id=require("node:crypto").randomUUID();
+const time=Date.parse("2026-12-17T09:00:00+03:00");
+state.products.push({id, name:"Article test", stock:10, description:"Test", notes:""});
+I.opening(state,"owner",time);
+assert.throws(()=>I.move(state,{personId:"owner",kind:"in",detail:"Test",lines:[{id,qty:5,damaged:6}]},time));
+assert.equal(state.products[0].stock,10);
+I.move(state,{personId:"owner",kind:"in",detail:"Grossiste",lines:[{id,qty:5,damaged:2,cost:25000}]},time);
+assert.equal(state.products[0].stock,13);
+assert.equal(I.totals(state.logs).get(id).in,3);
+assert.equal(I.validate(state).logs[0].lines[0].cost,25000);
+console.log("Entrée grossiste et unités abîmées validées.");
