@@ -1,9 +1,10 @@
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+$toolRoot = if ($env:NUMBER_ONE_TOOL_ROOT) { $env:NUMBER_ONE_TOOL_ROOT } else { Join-Path $root 'work' }
 $desktop = Join-Path $PSScriptRoot 'desktop'
 $build = Join-Path $PSScriptRoot 'build/windows'
 $stage = Join-Path $build 'stage'
-$runtime = Join-Path $root 'work/windows-tools/electron'
+$runtime = Join-Path $toolRoot 'windows-tools/electron'
 $package = Join-Path $stage 'resources/app'
 $version = (Get-Content -LiteralPath (Join-Path $desktop 'package.json') -Raw | ConvertFrom-Json).version
 $out = Join-Path $root "outputs/Number-One-Windows-$version.exe"
@@ -13,9 +14,9 @@ New-Item -ItemType Directory -Force $stage,$package | Out-Null
 Get-ChildItem -LiteralPath $runtime | Where-Object Name -ne 'electron.exe' | Copy-Item -Destination $stage -Recurse -Force
 Copy-Item -LiteralPath "$runtime/electron.exe" -Destination "$stage/Number One.exe" -Force
 Copy-Item -LiteralPath "$desktop/package.json","$desktop/main.cjs","$desktop/preload.cjs","$desktop/pc-services.cjs","$desktop/storage.cjs","$desktop/pairing-qr.cjs","$desktop/ocr-engine.cjs","$desktop/ocr-table.cjs" -Destination $package -Force
-$ocrModules=Join-Path $root 'work/ocr-tools/node_modules'
+$ocrModules=Join-Path $toolRoot 'ocr-tools/node_modules'
 Copy-Item -LiteralPath $ocrModules -Destination $package -Recurse -Force
-$qrSource=Join-Path $root 'work/ocr-tools/npm/package/node_modules/qrcode-terminal'
+$qrSource=Join-Path $toolRoot 'ocr-tools/npm/package/node_modules/qrcode-terminal'
 $qrDestination=Join-Path $package 'qr-vendor'
 New-Item -ItemType Directory -Force $qrDestination | Out-Null
 Copy-Item -Path "$qrSource/vendor/QRCode/*.js","$qrSource/LICENSE" -Destination $qrDestination -Force

@@ -1,6 +1,7 @@
 $ErrorActionPreference = 'Stop'
 $workspace = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
-$tools = Join-Path $workspace 'work/android-tools'
+$toolRoot = if ($env:NUMBER_ONE_TOOL_ROOT) { $env:NUMBER_ONE_TOOL_ROOT } else { Join-Path $workspace 'work' }
+$tools = Join-Path $toolRoot 'android-tools'
 $jdk = (Get-ChildItem $tools -Directory -Filter 'jdk-*' | Select-Object -First 1).FullName
 $buildTools = Join-Path $tools 'build/android-15'
 $platform = Join-Path $tools 'platform/android-35/android.jar'
